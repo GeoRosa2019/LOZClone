@@ -1,27 +1,15 @@
 extends CharacterBody2D
 
-
-# Movement speed in pixels per second
 @export var speed: float = 200.0
 
 func _physics_process(delta: float) -> void:
-	var direction := Vector2.ZERO
-	
-	# Check for input
-	if Input.is_action_pressed("ui_right"):
-		direction.x += 1
-	if Input.is_action_pressed("ui_left"):
-		direction.x -= 1
-	if Input.is_action_pressed("ui_down"):
-		direction.y += 1
-	if Input.is_action_pressed("ui_up"):
-		direction.y -= 1
-	
-	# Normalize so diagonal movement isn't faster
-	if direction != Vector2.ZERO:
-		direction = direction.normalized()
+	# Get normalized input vector (handles diagonals automatically)
+	var direction: Vector2 = Input.get_vector(
+		"move_left",
+		"move_right",
+		"move_up",
+		"move_down"
+	)
 	
 	velocity = direction * speed
-	
-	# Move the character
 	move_and_slide()
